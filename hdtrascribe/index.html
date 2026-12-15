@@ -122,7 +122,7 @@ dialog .demo{box-shadow:none}
 </div>
 <figure id="gallery" aria-label="HD Transcribe 앱 스크린샷" aria-roledescription="슬라이드 쇼">
 <button id="shot" class="screen" aria-label="메인 화면 확대">
-<img src="workspace.png" alt="파일 목록과 배경음 제거, 음성 보정 설정이 있는 메인 화면" aria-hidden="false">
+<img src="workspace-editor.png" alt="음성 파형과 재생 버튼 아래에 시간대별 예시 자막과 현재 구간이 표시된 메인 화면" aria-hidden="false">
 <img src="library.png" alt="전사 모델을 선택하고 다운로드하는 모델 및 도구 라이브러리" aria-hidden="true">
 <img src="comparison.png" alt="예시 회의록으로 세 모델의 전사 결과를 비교하는 화면" aria-hidden="true">
 </button>
@@ -157,7 +157,7 @@ dialog .demo{box-shadow:none}
 <footer>© StudioMUSE<a href="#">맨 위로 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s),lines=$('#lines'),play=$('#play')
-const slides=['메인 화면','모델 선택 라이브러리','전사 결과 비교 · 예시']
+const slides=['메인 화면 · 예시','모델 선택 라이브러리','전사 결과 비교 · 예시']
 const zoom=$('#zoom'), shot=$('#shot')
 $('#zoom .screen').innerHTML=shot.innerHTML
 $('#zoom .controls').innerHTML=$('#gallery .controls').innerHTML

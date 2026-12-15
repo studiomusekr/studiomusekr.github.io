@@ -88,14 +88,22 @@ p{font-size:16px}.intro p br{display:none}#faq{padding:55px 0}summary{font-size:
 }
 @media(max-width:355px){nav a:first-child{display:none}}
 figure{margin:0;min-width:0}
-#shot{display:block;padding:0;width:100%;background:#292929;border-radius:16px;overflow:hidden;cursor:zoom-in;box-shadow:0 34px 55px -24px #003c3e66,0 4px 12px #07252516}
-#shot img,dialog img{width:100%;height:auto;display:block}
-figcaption{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:#345e5b;margin-top:18px}
-figcaption svg{width:16px;height:16px}
+#shot,.screen{position:relative;display:block;padding:0;width:100%;background:transparent;touch-action:pan-y pinch-zoom}
+#shot{aspect-ratio:1.49;cursor:zoom-in;border-radius:14px}
+.screen img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;border-radius:13px;opacity:0;pointer-events:none;box-shadow:0 24px 45px -20px #003c3e66,0 2px 9px #07252515,0 0 0 1px #07252512}
+.screen img[aria-hidden=false]{opacity:1}
+@media(prefers-reduced-motion:no-preference){.screen img{transition:opacity .2s ease-out}}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.controls button{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;background:#fff;color:#07544f;box-shadow:0 1px 6px #02383514,0 0 0 1px #0936321c}
+.controls button:hover{background:#d1f8eb}
+.status{text-align:center;min-width:160px;font-weight:600;font-size:15px}
+.count{font-size:12px;letter-spacing:.1em;display:block;margin-top:4px;font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.controls{gap:9px}.status{min-width:145px;font-size:14px}}
 dialog{background:transparent;border:none;padding:0;max-width:96vw;max-height:96dvh;color:white}
 dialog::backdrop{background:#001c21cf}
-#zoom{width:min(1030px,96vw)}
-#zoom img{border-radius:13px}
+#zoom{width:min(1290px,96vw);overflow:visible}
+#zoom .screen{height:min(805px,calc(96dvh - 124px))}
+#zoom .controls{margin-top:12px}
 #sample{width:min(560px,96vw)}
 .close{display:block;margin:0 0 10px auto;background:#fff;color:#153c3c;padding:8px 16px;border-radius:22px}
 dialog .demo{box-shadow:none}
@@ -112,8 +120,19 @@ dialog .demo{box-shadow:none}
 <p>목소리에 겹친 음악을 찾아 배경음을 줄이세요. <br>같은 녹음을 여러 모델로 전사해 가장 잘 옮긴 결과를 고르세요.</p>
 <div class="actions"><button class="primary" id="openSample"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span>자막 편집 체험</span></button><a href="#features">기능 살펴보기 ↓</a></div>
 </div>
-<figure><button id="shot" aria-label="전사 결과 비교 화면 확대"><img src="comparison.png" width="1030" height="690" alt="HD Transcribe에서 Whisper와 Cohere 모델 3종의 시간대별 전사 결과를 나란히 비교하는 화면"></button><figcaption><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>전사 결과 비교 · 예시 데이터</figcaption></figure>
-<dialog id="zoom" aria-label="전사 결과 비교 화면"><button class="close">닫기 ×</button><img src="comparison.png" alt="세 모델의 전사 결과 비교 화면"></dialog>
+<figure id="gallery" aria-label="HD Transcribe 앱 스크린샷" aria-roledescription="슬라이드 쇼">
+<button id="shot" class="screen" aria-label="메인 화면 확대">
+<img src="workspace.png" alt="파일 목록과 배경음 제거, 음성 보정 설정이 있는 메인 화면" aria-hidden="false">
+<img src="library.png" alt="전사 모델을 선택하고 다운로드하는 모델 및 도구 라이브러리" aria-hidden="true">
+<img src="comparison.png" alt="예시 회의록으로 세 모델의 전사 결과를 비교하는 화면" aria-hidden="true">
+</button>
+<figcaption class="controls">
+<button aria-label="이전 스크린샷"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<span class="status" aria-live="polite" aria-atomic="true"></span>
+<button aria-label="다음 스크린샷"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</figcaption>
+</figure>
+<dialog id="zoom" aria-label="앱 화면 확대"><button class="close">닫기 ×</button><div class="screen"></div><div class="controls"></div></dialog>
 <dialog id="sample" aria-label="자막 편집 체험"><button class="close">닫기 ×</button>
 <div class="demo" id="demo" role="group" aria-label="자막 편집 예시">
 <div class="row top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>여행 인터뷰.m4a<small>무음 예시</small></div>
@@ -138,7 +157,50 @@ dialog .demo{box-shadow:none}
 <footer>© StudioMUSE<a href="#">맨 위로 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s),lines=$('#lines'),play=$('#play')
-$('#shot').onclick=()=>$('#zoom').showModal()
+const slides=['메인 화면','모델 선택 라이브러리','전사 결과 비교 · 예시']
+const zoom=$('#zoom'), shot=$('#shot')
+$('#zoom .screen').innerHTML=shot.innerHTML
+$('#zoom .controls').innerHTML=$('#gallery .controls').innerHTML
+let current=0
+function showSlide(index){
+ current=(index+slides.length)%slides.length
+ shot.setAttribute('aria-label',slides[current]+' 확대')
+ for(const view of [$('#gallery'),zoom]){
+  view.querySelectorAll('img').forEach((img,i)=>img.setAttribute('aria-hidden',i!==current))
+  const label=view.querySelector('.status')
+  label.textContent=slides[current]
+  const count=document.createElement('span')
+  count.className='count'
+  count.textContent=(current+1)+' / '+slides.length
+  label.append(count)
+ }
+}
+for(const view of [$('#gallery'),zoom]){
+ const screen=view.querySelector('.screen')
+ const [prev,next]=view.querySelectorAll('.controls button')
+ prev.onclick=()=>showSlide(current-1)
+ next.onclick=()=>showSlide(current+1)
+ view.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault()
+   showSlide(current+(e.key==='ArrowLeft'?-1:1))
+  }
+ }
+ let origin=null
+ screen.ontouchstart=e=>{origin=e.touches.length===1?e.touches[0]:null}
+ screen.ontouchcancel=()=>{origin=null}
+ screen.ontouchend=e=>{
+  if(!origin)return
+  const end=e.changedTouches[0],dx=end.clientX-origin.clientX,dy=end.clientY-origin.clientY
+  origin=null
+  if(Math.abs(dx)>38 && Math.abs(dx)>Math.abs(dy)*1.5){
+   e.preventDefault()
+   showSlide(current+(dx<0?1:-1))
+  }
+ }
+}
+showSlide(0)
+shot.onclick=()=>zoom.showModal()
 $('#openSample').onclick=()=>{$('#sample').showModal();draw()}
 $('#sample').onclose=()=>{pause();$('#openSample').focus()}
 document.querySelectorAll('dialog').forEach(d=>{

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HD Transcribe — Mac용 음성 전사와 자막 편집</title>
-<meta name="description" content="Mac에서 녹음과 동영상의 배경음을 줄이고, 음성을 글로 옮기고, 자막을 편집해 TXT와 SRT로 저장하세요.">
+<meta name="description" content="녹음에 겹친 음악을 찾아 줄이고 여러 공개 모델의 전사 결과를 비교하세요. Mac에서 여러 파일을 일괄 전사하고 TXT와 SRT로 저장할 수 있어요.">
 <link rel="icon" href="icon.png">
 <style>
 *{box-sizing:border-box}
@@ -54,9 +54,13 @@ input{font:inherit;color:inherit;border:none;background:transparent;width:100%;l
 .bottom button{background:#ffffff12;border-radius:8px;display:flex;align-items:center;gap:6px;padding:9px 12px;color:#defaf7}
 .bottom button:hover{background:#ffffff25}
 .bottom svg{width:16px;height:16px}
-#features{border-block:1px solid #d6e2dd;display:grid;grid-template-columns:repeat(3,1fr);padding:52px 0}
-article{padding:0 12%;border-left:1px solid #d6e2dd}
-article:first-child{padding-left:0;border:0}
+#features{border-block:1px solid #d6e2dd;display:grid;grid-template-columns:repeat(6,1fr);padding:52px 0;row-gap:76px;position:relative}
+.exports{display:flex;gap:6px} h2,article p,.intro p{text-wrap:pretty}
+article{grid-column:span 2;padding:0 10%;border-left:1px solid #d6e2dd}
+article:nth-child(-n+2){grid-column:span 3;padding-inline:7%}
+article:nth-child(2){padding-right:0;position:relative}
+article:nth-child(2):after{content:"";position:absolute;bottom:-38px;right:0;width:200%;border-bottom:1px solid #d6e2dd}
+article:first-child,article:nth-child(3){padding-left:0;border:0}
 article:last-child{padding-right:0}
 article svg{width:34px;height:34px;color:#008574;stroke-width:1.5}
 h2{font-size:23px;letter-spacing:-.05em;margin:17px 0 9px}
@@ -76,12 +80,13 @@ h1{font-size:clamp(34px,8.9vw,59px)}
 article{padding:0 7%}}
 @media(max-width:700px){
 header{height:76px}.brand{font-size:17px;gap:3px}.brand img{width:40px}nav{font-size:13px;gap:14px}
-#features{grid-template-columns:1fr;gap:36px;padding:40px 0}article{padding:0;border:0}h2{margin:8px 0}
+#features{grid-template-columns:1fr;gap:36px;padding:40px 0}article,article:nth-child(-n+2){padding:0;border:0;grid-column:1}article:nth-child(2):after{display:none}h2{margin:8px 0}
 .demo{padding:20px 14px 16px;border-radius:19px;font-size:14px}.line{gap:9px;padding:5px;min-height:44px}
 time,#clock{font-size:11px}.player{gap:9px;margin:15px 0}.bottom{font-size:12px}.bottom button{padding:8px}
 .actions button,.actions a{font-size:14px;padding:0 16px;height:48px}
 p{font-size:16px}.intro p br{display:none}#faq{padding:55px 0}summary{font-size:16px}
 }
+@media(max-width:355px){nav a:first-child{display:none}}
 </style>
 <header><div class="brand"><img src="icon.png" alt="">HD Transcribe</div><nav><a href="#features">주요 기능</a><a href="#faq">자주 묻는 질문</a></nav></header>
 <main>
@@ -91,24 +96,27 @@ p{font-size:16px}.intro p br{display:none}#faq{padding:55px 0}summary{font-size:
 <div>
 <div class="platform"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></svg>macOS 14 이상</div>
 <h1>녹음 속 목소리를<br><em>읽기 쉬운 자막으로</em></h1>
-<p>녹음과 영상에서 배경음을 줄이고 음성을 글로 옮기세요. <br>Mac에서 자막을 다듬고 TXT나 SRT로 저장할 수 있어요.</p>
+<p>목소리에 겹친 음악을 찾아 배경음을 줄이세요. <br>같은 녹음을 여러 모델로 전사해 가장 잘 옮긴 결과를 고르세요.</p>
 <div class="actions"><button class="primary" id="start"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span>자막 미리보기</span></button><a href="#features">기능 살펴보기 ↓</a></div>
 </div>
 <div class="demo" id="demo" role="group" aria-label="자막 편집 예시">
 <div class="row top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>여행 인터뷰.m4a<small>무음 예시</small></div>
 <div class="player"><button id="play" aria-label="자막 미리보기"><svg viewBox="0 0 24 24"><path id="symbol" d="M7 4L21 12 7 20Z"/></svg></button><canvas id="wave" aria-hidden="true"></canvas><span id="clock">00:00</span></div>
 <div id="lines"></div>
-<div class="row bottom">문장을 눌러 수정해 보세요<button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>예시 SRT 저장</button></div>
+<div class="row bottom">문장을 눌러 수정해 보세요<div class="exports"><button id="txt" aria-label="예시 TXT 저장"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>TXT</button><button id="save" aria-label="예시 SRT 저장"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>SRT</button></div></div>
 </div>
 </section></div>
 <section id="features" aria-label="주요 기능">
-<article><svg viewBox="0 0 32 32"><path d="M3 14v4m5-9v14m5-19v24m5-17v10m5-14v18m5-12v6"/></svg><h2>배경음 줄이기</h2><p>음악이나 잡음에 묻힌 목소리를 보정하고 원본과 번갈아 들어 보세요.</p></article>
-<article><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="19" rx="3"/><path d="M16 23v5m-6 0h12M10 14h1m4-4v8m5-6v4"/></svg><h2>Mac에서 바로 전사</h2><p>로컬 모델을 선택하면 녹음을 서버에 보내지 않고 여러 파일을 차례로 전사할 수 있어요.</p></article>
-<article><svg viewBox="0 0 32 32"><path d="M17 5H7Q4 5 4 8v17q0 3 3 3h17q3 0 3-3v-9M12 20l1-5L25 3l4 4-12 12zM22 6l4 4"/></svg><h2>자막 편집과 내보내기</h2><p>자막을 클릭해 그 구간을 다시 듣고 문장을 고치세요. 대본은 TXT로, 시간 정보가 담긴 자막은 SRT로 저장하세요.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M3 14v4m5-9v14m5-19v24m5-17v10m5-14v18m5-12v6"/></svg><h2>같은 곡을 찾아 배경음 줄이기</h2><p>인터뷰 목소리에 카페 음악이 겹쳤나요? Shazam으로 곡을 찾으면 HD Transcribe가 같은 곡의 음원을 녹음과 대조해 겹치는 소리를 줄여요. 음악에 묻힌 말이 더 잘 들리면 전사 정확도도 높아질 수 있어요.</p></article>
+<article><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M16 5v22M7 12h5m-5 5h4m9-5h5m-5 7 2 2 4-5"/></svg><h2>한 녹음, 여러 모델의 결과 비교</h2><p>녹음 하나를 여러 로컬 모델로 전사하고 같은 구간의 자막을 나란히 비교하세요. 헷갈리는 문장을 눌러 원음을 다시 듣고, 가장 만족스러운 모델의 결과를 골라 편집할 수 있어요.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M4 7h6m6 0h12M4 16h15m6 0h3M4 25h4m6 0h14"/><circle cx="13" cy="7" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="11" cy="25" r="3"/></svg><h2>공개 모델 선택</h2><p>Whisper, VibeVoice-ASR, Nemotron 등 공개 모델 중에서 녹음 언어와 Mac 성능에 맞는 모델을 골라 쓰세요.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M8 9v16a3 3 0 0 0 3 3h13M3 13v13a5 5 0 0 0 5 5h10M13 4h9l6 6v13H13zM22 4v6h6m-11 5h7m-7 4h5"/></svg><h2>여러 파일 일괄 전사</h2><p>녹음과 영상을 한꺼번에 끌어 놓고 전체 전사를 시작하세요. 파일을 차례로 처리하고 결과를 한 폴더에 모아 저장할 수 있어요.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M16 3v17m-7-7 7 7 7-7M4 19v6q0 3 3 3h18q3 0 3-3v-6"/></svg><h2>TXT·SRT 내보내기</h2><p>문장을 다듬은 뒤 읽기 편한 대본은 TXT로, 시작과 끝 시간이 담긴 영상 자막은 SRT로 저장하세요.</p></article>
 </section>
 <section id="faq"><h2>자주 묻는 질문</h2>
+<details><summary>배경음은 어떻게 줄이나요?</summary><p>같은 곡의 음원과 녹음에서 음악이 겹치는 시점을 맞춘 뒤 일치하는 소리를 줄이는 노이즈 캔슬링 방식이에요. 온라인으로 곡을 찾거나 직접 음원 파일을 지정할 수 있어요. 곡의 버전이나 재생 속도가 다르면 효과가 제한될 수 있으니 원본과 보정본을 번갈아 들어 보세요.</p></details>
 <details><summary>어떤 Mac에서 사용할 수 있나요?</summary><p>macOS 14 Sonoma 이상이 설치된 Apple Silicon과 Intel Mac을 지원합니다. 사용할 수 있는 전사 엔진과 설치 방법은 칩에 따라 다릅니다.</p></details>
-<details><summary>인터넷 없이도 전사할 수 있나요?</summary><p>필요한 도구와 로컬 모델을 미리 설치하면 오프라인으로 전사할 수 있어요. 온라인 전사 옵션인 ElevenLabs Scribe를 선택하면 음원이 외부 서버로 전송됩니다.</p></details>
+<details><summary>인터넷 없이도 전사할 수 있나요?</summary><p>필요한 도구와 로컬 모델을 미리 설치하면 오프라인으로 전사할 수 있어요. Shazam 곡 찾기와 온라인 음원 검색에는 인터넷이 필요해요. 온라인 전사 옵션인 ElevenLabs Scribe를 선택하면 음원이 외부 서버로 전송됩니다.</p></details>
 <details><summary>한국어도 지원하나요?</summary><p>네. 한국어를 지원하는 Whisper 등의 모델을 선택하세요. 같은 녹음을 여러 로컬 모델로 전사한 뒤 문장별로 결과를 비교할 수도 있어요.</p></details>
 </section></main>
 <footer>© StudioMUSE<a href="#">맨 위로 ↑</a></footer>
@@ -162,9 +170,10 @@ play.onclick=start.onclick=()=>{
  $('#demo').scrollIntoView({block:'nearest'})
  begin=performance.now()-pos*1000;state(true);tick()
 }
-$('#save').onclick=()=>{
+$('#txt').onclick=$('#save').onclick=e=>{
+ const txt=e.currentTarget.id==='txt'
  const srt=Array.from(lines.querySelectorAll('input'),(el,i)=>(i+1)+'\n00:'+stamp(i*4)+',000 --> 00:'+stamp(i*4+4)+',000\n'+el.value+'\n').join('\n')
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([srt],{type:'application/x-subrip'}));a.download='여행 인터뷰.srt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt?Array.from(lines.querySelectorAll('input'),el=>el.value).join('\n'):srt],{type:txt?'text/plain;charset=utf-8':'application/x-subrip'}));a.download='여행 인터뷰.'+(txt?'txt':'srt');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 window.onresize=()=>{bg();draw()};window.onresize()
 </script>

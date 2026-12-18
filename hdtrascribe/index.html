@@ -30,11 +30,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;transition:backgrou
 #features{border-block:1px solid #d6e2dd;display:grid;grid-template-columns:repeat(6,1fr);padding:52px 0;row-gap:76px;position:relative}
 h2,article p,.intro p{text-wrap:pretty}
 article{grid-column:span 2;padding:0 10%;border-left:1px solid #d6e2dd}
-article:nth-child(-n+2){grid-column:span 3;padding-inline:7%}
-article:nth-child(2){padding-right:0;position:relative}
-article:nth-child(2):after{content:"";position:absolute;bottom:-38px;right:0;width:200%;border-bottom:1px solid #d6e2dd}
-article:first-child,article:nth-child(3){padding-left:0;border:0}
-article:last-child{padding-right:0}
+article:nth-child(3n+1){padding-left:0;border:0}
+article:nth-child(3n){padding-right:0;position:relative}
+article:nth-child(3):after{content:"";position:absolute;bottom:-38px;right:0;width:300%;border-bottom:1px solid #d6e2dd}
 article svg{width:34px;height:34px;color:#008574;stroke-width:1.5}
 h2{font-size:23px;letter-spacing:-.05em;margin:17px 0 9px}
 article p{font-size:16px}
@@ -57,7 +55,7 @@ h1{font-size:clamp(34px,8.9vw,59px)}
 article{padding:0 7%}}
 @media(max-width:700px){
 header{height:76px}.brand{font-size:17px;gap:3px}.brand img{width:40px}nav{font-size:13px;gap:14px}
-#features{grid-template-columns:1fr;gap:36px;padding:40px 0}article,article:nth-child(-n+2){padding:0;border:0;grid-column:1}article:nth-child(2):after{display:none}h2{margin:8px 0}
+#features{grid-template-columns:1fr;gap:36px;padding:40px 0}article{padding:0;border:0;grid-column:1}article:nth-child(3):after{display:none}h2{margin:8px 0}
 p{font-size:16px}.intro p br{display:none}#faq{padding:55px 0}summary{font-size:16px}
 }
 @media(max-width:355px){nav a:first-child{display:none}}
@@ -93,7 +91,7 @@ dialog::backdrop{background:#001c21cf}
 </div>
 <figure id="gallery" aria-label="HD Transcribe 앱 스크린샷" aria-roledescription="슬라이드 쇼">
 <button id="shot" class="screen" aria-label="메인 화면 확대">
-<img src="workspace-editor.png?v=29" alt="음성 파형과 재생 버튼 아래에 화자별 예시 자막과 타임스탬프과 현재 구간이 표시된 메인 화면" aria-hidden="false">
+<img src="workspace-editor.png?v=29dots" alt="파일별 색상 태그와 음성 파형, 화자별 예시 자막, 타임스탬프가 보이는 메인 화면" aria-hidden="false">
 <img src="library.png?v=29" alt="전사 모델을 선택하고 다운로드하는 모델 및 도구 라이브러리" aria-hidden="true">
 <img src="comparison.png?v=29" alt="두 화자의 예시 대화를 세 모델의 전사 결과로 나란히 비교하는 화면" aria-hidden="true">
 </button>
@@ -108,6 +106,7 @@ dialog::backdrop{background:#001c21cf}
 <section id="features" aria-label="주요 기능">
 <article><svg viewBox="0 0 32 32"><path d="M3 14v4m5-9v14m5-19v24m5-17v10m5-14v18m5-12v6"/></svg><h2>같은 곡을 찾아 배경음 줄이기</h2><p>인터뷰 목소리에 카페 음악이 겹쳤나요? Shazam으로 곡을 찾으면 HD Transcribe가 같은 곡의 음원을 녹음과 대조해 겹치는 소리를 줄여요. 음악에 묻힌 말이 더 잘 들리면 전사 정확도도 높아질 수 있어요.</p></article>
 <article><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><path d="M16 5v22M7 12h5m-5 5h4m9-5h5m-5 7 2 2 4-5"/></svg><h2>한 녹음, 여러 모델의 결과 비교</h2><p>녹음 하나를 여러 로컬 모델로 전사하고 같은 구간의 자막을 나란히 비교하세요. 헷갈리는 문장을 눌러 원음을 다시 듣고, 가장 만족스러운 모델의 결과를 골라 편집할 수 있어요.</p></article>
+<article><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="5"/><path d="M2 27v-2a9 8 0 0 1 18 0v2M20 5a5 5 0 0 1 0 10m3 3q7 1 7 9"/></svg><h2>화자 구분과 이름 수정</h2><p>인터뷰나 회의에서 누가 말했는지 자막마다 표시해요. 화자 번호를 이름으로 바꾸거나 잘못 구분된 구간만 골라 수정할 수 있어요.</p></article>
 <article><svg viewBox="0 0 32 32"><path d="M4 7h6m6 0h12M4 16h15m6 0h3M4 25h4m6 0h14"/><circle cx="13" cy="7" r="3"/><circle cx="22" cy="16" r="3"/><circle cx="11" cy="25" r="3"/></svg><h2>공개 모델 선택</h2><p>Whisper, VibeVoice-ASR, Nemotron 등 공개 모델 중에서 녹음 언어와 Mac 성능에 맞는 모델을 골라 쓰세요.</p></article>
 <article><svg viewBox="0 0 32 32"><path d="M8 9v16a3 3 0 0 0 3 3h13M3 13v13a5 5 0 0 0 5 5h10M13 4h9l6 6v13H13zM22 4v6h6m-11 5h7m-7 4h5"/></svg><h2>여러 파일 일괄 전사</h2><p>녹음과 영상을 한꺼번에 끌어 놓고 전체 전사를 시작하세요. 파일을 차례로 처리하고 결과를 한 폴더에 모아 저장할 수 있어요.</p></article>
 <article><svg viewBox="0 0 32 32"><path d="M16 3v17m-7-7 7 7 7-7M4 19v6q0 3 3 3h18q3 0 3-3v-6"/></svg><h2>TXT·SRT 내보내기</h2><p>문장을 다듬은 뒤 읽기 편한 대본은 TXT로, 시작과 끝 시간이 담긴 영상 자막은 SRT로 저장하세요.</p></article>

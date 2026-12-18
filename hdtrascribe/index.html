@@ -20,9 +20,10 @@ nav a:hover,footer a:hover{color:#008574}
 .hero{position:relative;isolation:isolate;overflow:hidden}
 #waves{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
 .intro{display:grid;grid-template-columns:46% 50%;align-items:center;gap:4%;padding:clamp(72px,8vw,128px) 0 clamp(96px,10vw,160px)}
-.platform{display:flex;gap:8px;align-items:center;color:#126d64;font-weight:600;font-size:15px}
+.platform{display:flex;gap:7px;align-items:center;color:#126d64;font-weight:550;font-size:14px}
+.platform svg{width:18px;height:18px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
-h1{font-size:clamp(42px,4.55vw,65px);letter-spacing:-.066em;line-height:1.15;margin:23px 0}
+h1{font-size:clamp(42px,4.55vw,65px);letter-spacing:-.066em;line-height:1.15;margin:0 0 23px}
 em{color:#008574;font-style:normal}
 p{line-height:1.7;color:#506667;margin:0;font-size:17px;letter-spacing:-.035em}
 button{font:inherit;color:inherit;cursor:pointer;border:none;transition:background-color .15s,transform .15s ease-out}
@@ -78,6 +79,24 @@ dialog::backdrop{background:#001c21cf}
 #zoom .controls{margin-top:12px}
 .close{display:block;margin:0 0 10px auto;background:#fff;color:#153c3c;padding:8px 16px;border-radius:22px}
 @media(max-width:950px){#waves{top:51%;height:49%}}
+
+.intro > div { min-width: 0 }
+.download-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin:28px 0 16px; font-size:14px; color:#415d5c }
+.download-link { display:inline-flex; align-items:center; gap:9px; padding:15px 23px; border-radius:30px; background:#063d39; color:white; font-size:16px; font-weight:600 }
+.download-link:hover { background:#00695e }
+.checksum { margin-top:14px; max-width:100%; padding:0; border:0; color:#315653 }
+.checksum summary { display:inline-flex; align-items:center; gap:10px; min-height:34px; padding:6px 12px; font:600 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif; color:#11635c; border:1px solid #abcac2; border-radius:8px; background:#f7fbf8 }
+.checksum summary:hover,.checksum[open] summary { background:#e5f4ed; border-color:#79b1a5 }
+.checksum summary:focus-visible { outline:2px solid #008574; outline-offset:3px }
+.checksum summary::after,.checksum[open] summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
+.checksum[open] summary::after { transform:translateY(2px) rotate(225deg) }
+.checksum code { display:block; margin-top:9px; max-width:32.1ch; font:13px/1.55 ui-monospace,monospace; word-break:break-all; overflow-wrap:anywhere }
+@media(prefers-reduced-motion:no-preference) {
+  .checksum summary::after { transition:transform .18s ease }
+  .checksum[open] code { animation:show-digest .18s ease-out }
+  @keyframes show-digest { from { opacity:0; transform:translateY(-4px) } }
+}
+@media(max-width:950px) { #waves {top:60%;height:40%} }
 </style>
 <header><div class="brand"><img src="icon.png" alt="">HD Transcribe</div><nav><a href="#features">주요 기능</a><a href="#faq">자주 묻는 질문</a></nav></header>
 <main>
@@ -85,15 +104,26 @@ dialog::backdrop{background:#001c21cf}
 <canvas id="waves" aria-hidden="true"></canvas>
 <section class="intro">
 <div>
-<div class="platform"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></svg>macOS 14 이상 · Apple Silicon</div>
 <h1>녹음 속 목소리를<br><em>읽기 쉬운 자막으로</em></h1>
 <p>목소리에 겹친 음악을 찾아 배경음을 줄이세요. <br>같은 녹음을 여러 모델로 전사해 가장 잘 옮긴 결과를 고르세요.</p>
+<div class="download-row">
+  <a class="download-link" href="https://app.erd.kr/hd-transcribe/HD-Transcribe-v0.1.12-macOS-arm64.dmg" download="HD-Transcribe-v0.1.12-macOS-arm64.dmg">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    Mac용 다운로드
+  </a>
+  <span>v0.1.12 · DMG · 5.8 MB</span>
+</div>
+<div class="platform"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></svg>macOS 14 이상 · Apple Silicon</div>
+<details class="checksum">
+  <summary>SHA-256</summary>
+  <code id="digest">6f2a77456bdcc1fce62bf19f94f5535760692ded15aad80eb0cbc129aa4a3a40</code>
+</details>
 </div>
 <figure id="gallery" aria-label="HD Transcribe 앱 스크린샷" aria-roledescription="슬라이드 쇼">
 <button id="shot" class="screen" aria-label="메인 화면 확대">
-<img src="workspace-editor.png?v=29dots" alt="파일별 색상 태그와 음성 파형, 화자별 예시 자막, 타임스탬프가 보이는 메인 화면" aria-hidden="false">
+<img src="workspace-editor.png?v=29dots" alt="파일별 색상 태그와 음성 파형, 화자별 자막, 타임스탬프가 보이는 메인 화면" aria-hidden="false">
 <img src="library.png?v=29" alt="전사 모델을 선택하고 다운로드하는 모델 및 도구 라이브러리" aria-hidden="true">
-<img src="comparison.png?v=29" alt="두 화자의 예시 대화를 세 모델의 전사 결과로 나란히 비교하는 화면" aria-hidden="true">
+<img src="comparison.png?v=29" alt="두 화자의 대화를 세 모델의 전사 결과로 나란히 비교하는 화면" aria-hidden="true">
 </button>
 <figcaption class="controls">
 <button aria-label="이전 스크린샷"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -126,7 +156,7 @@ dialog::backdrop{background:#001c21cf}
 <footer>© StudioMUSE<a href="#">맨 위로 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s)
-const slides=['메인 화면 · 예시','모델 선택 라이브러리','전사 결과 비교 · 예시']
+const slides=['메인 화면','모델 선택 라이브러리','전사 결과 비교']
 const zoom=$('#zoom'), shot=$('#shot')
 $('#zoom .screen').innerHTML=shot.innerHTML
 $('#zoom .controls').innerHTML=$('#gallery .controls').innerHTML
@@ -191,5 +221,6 @@ function bg(){
  }
 }
 window.addEventListener("resize",bg);bg()
+
 </script>
 </html>

@@ -10,7 +10,7 @@
 body{margin:0;background:#fafbf7;color:#092e30;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 header,section,footer{width:min(1160px,89%);margin:auto}
 header,nav,.brand,footer{display:flex;align-items:center}
-header,footer{justify-content:space-between}
+header{justify-content:space-between}
 header{height:98px}
 .brand{font-size:21px;font-weight:700;letter-spacing:-.8px;gap:8px}
 .brand img{width:48px;margin-left:-4px}
@@ -49,7 +49,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{float:right;content:'+';color:#008574}
 details[open] summary:after{content:'−'}
 details p{margin-top:14px}
-footer{border-top:1px solid #d6e2dd;padding:30px 0;color:#516965;font-size:14px}
+footer{justify-content:flex-end;border-top:1px solid #d6e2dd;padding:30px 0;color:#516965;font-size:14px}
 @media(max-width:950px){
 #waves{top:42%;height:58%}.intro{grid-template-columns:1fr;gap:48px;padding:50px 0 85px;max-width:570px}
 h1{font-size:clamp(34px,8.9vw,59px)}
@@ -107,16 +107,16 @@ dialog::backdrop{background:#001c21cf}
 <h1>녹음 속 목소리를<br><em>읽기 쉬운 자막으로</em></h1>
 <p>목소리에 겹친 음악을 찾아 배경음을 줄이세요. <br>같은 녹음을 여러 모델로 전사해 가장 잘 옮긴 결과를 고르세요.</p>
 <div class="download-row">
-  <a class="download-link" href="https://app.erd.kr/hd-transcribe/HD-Transcribe-v0.1.12-macOS-arm64.dmg" download="HD-Transcribe-v0.1.12-macOS-arm64.dmg">
+  <a class="download-link" href="https://app.erd.kr/hd-transcribe/HD-Transcribe-v0.1.13-macOS-arm64.dmg" download="HD-Transcribe-v0.1.13-macOS-arm64.dmg">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
     Mac용 다운로드
   </a>
-  <span>v0.1.12 · DMG · 5.8 MB</span>
+  <span>v0.1.13 · DMG · 5.9 MB</span>
 </div>
 <div class="platform"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20"/></svg>macOS 14 이상 · Apple Silicon</div>
 <details class="checksum">
   <summary>SHA-256</summary>
-  <code id="digest">6f2a77456bdcc1fce62bf19f94f5535760692ded15aad80eb0cbc129aa4a3a40</code>
+  <code id="digest">0b694287d6f0d3d235d7c6c7c9bab86c2139c2bba596cad97a204f3015ba368c</code>
 </details>
 </div>
 <figure id="gallery" aria-label="HD Transcribe 앱 스크린샷" aria-roledescription="슬라이드 쇼">
@@ -151,9 +151,11 @@ dialog::backdrop{background:#001c21cf}
 <details><summary>배경음은 어떻게 줄이나요?</summary><p>같은 곡의 음원과 녹음에서 음악이 겹치는 시점을 맞춘 뒤 일치하는 소리를 줄이는 노이즈 캔슬링 방식이에요. 온라인으로 곡을 찾거나 직접 음원 파일을 지정할 수 있어요. 곡의 버전이나 재생 속도가 다르면 효과가 제한될 수 있으니 원본과 보정본을 번갈아 들어 보세요.</p></details>
 <details><summary>어떤 Mac에서 사용할 수 있나요?</summary><p>macOS 14 Sonoma 이상이 설치된 Apple Silicon Mac(M1 이상)에서 사용할 수 있어요.</p></details>
 <details><summary>인터넷 없이도 전사할 수 있나요?</summary><p>필요한 도구와 로컬 모델을 미리 설치하면 오프라인으로 전사할 수 있어요. Shazam 곡 찾기와 온라인 음원 검색에는 인터넷이 필요해요. 온라인 전사 옵션인 ElevenLabs Scribe를 선택하면 음원이 외부 서버로 전송됩니다.</p></details>
+<details><summary>도구별로 인터넷 사용을 제한할 수 있나요?</summary><p>모델 및 도구 → 실행 도구에서 톱니바퀴를 누르세요. 설치할 때와 실행할 때의 네트워크 접근을 따로 설정하고, 도구에 전달할 환경 변수를 제한할 수 있어요. 앱에서 설치한 도구의 최근 설치 로그도 여기서 확인할 수 있어요.</p></details>
+<details><summary>임시 파일과 고유명사 힌트는 언제 지워지나요?</summary><p>앱을 종료하면 임시 음성과 전사문이 지워져요. 강제 종료로 남은 작업 파일은 다음 실행 때 정리해요. 고유명사 힌트도 함께 지우려면 설정 → 파일 목록에서 ‘목록이 비면 고유명사 힌트 지우기’를 켜세요.</p></details>
 <details><summary>한국어도 지원하나요?</summary><p>네. 한국어를 지원하는 Whisper 등의 모델을 선택하세요. 같은 녹음을 여러 로컬 모델로 전사한 뒤 문장별로 결과를 비교할 수도 있어요.</p></details>
 </section></main>
-<footer>© StudioMUSE<a href="#">맨 위로 ↑</a></footer>
+<footer><a href="#">맨 위로 ↑</a></footer>
 <script>
 const $=s=>document.querySelector(s)
 const slides=['메인 화면','모델 선택 라이브러리','전사 결과 비교']
